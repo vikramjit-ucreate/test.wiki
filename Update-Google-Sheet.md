@@ -26,3 +26,5 @@ Add following variables in your **.env** file and check the JSON file for values
 
     **Note** replace the \n with a new line by pressing Enter button in your env file for GOOGLE_PRIVATE_KEY value.
 
+Also, make sure that you provide access of the sheet to **GOOGLE_CLIENT_EMAIL** which you want to update.
+
