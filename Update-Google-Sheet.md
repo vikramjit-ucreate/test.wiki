@@ -1,30 +1,61 @@
 
-To update **Google sheet** in laravel following step will be followed.
+To update **Google sheet** we have two different approaches.
 
-# Required Libraries 
+* Use Service Account
+* Use OAuth 2.0 client IDs
 
- * [google/apiclient](https://developers.google.com/api-client-library/php/start/installation)
- * [asimlqt/php-google-spreadsheet-client](https://github.com/asimlqt/php-google-spreadsheet-client)
-
-# Setup Steps
-
+## Common and initial steps
  * Go to the Google APIs Console.
  * Create a new project.
- * Click Enable API. Search for and enable the Google Drive API and Google Sheets API.
- * Create credentials for a Web Server to access Application Data.
- * Name the service account and grant it a Project Role of Editor.
- * Download the JSON file.
+ * Click Enable API. Search for and enable the Google Drive API and Google Sheets API. 
+ * Click create credentials 
 
-Add following variables in your **.env** file and check the JSON file for values
- > 
-    GOOGLE_PROJECT_ID
-    GOOGLE_PRIVATE_KEY_ID
-    GOOGLE_PRIVATE_KEY
-    GOOGLE_CLIENT_EMAIL
-    GOOGLE_CLIENT_ID
-    GOOGLE_CLIENT_X509_CERT_URL
+# Use Service Account
 
-    **Note** replace the \n with a new line by pressing Enter button in your env file for GOOGLE_PRIVATE_KEY value.
+ ## Required Libraries 
+
+  * [google/apiclient](https://developers.google.com/api-client-library/php/start/installation)
+  * [asimlqt/php-google-spreadsheet-client](https://github.com/asimlqt/php-google-spreadsheet-client)
+
+ ## Setup Steps
+
+  * [Initial steps](#common-and-initial-steps)
+  * Select Service account key
+  * Name the service account and grant it a Project Role of Editor.
+  * Download the JSON file.
+
+  Add following variables in your **.env** file and check the JSON file for values
+   > 
+      GOOGLE_PROJECT_ID
+      GOOGLE_PRIVATE_KEY_ID
+      GOOGLE_PRIVATE_KEY
+      GOOGLE_CLIENT_EMAIL
+      GOOGLE_CLIENT_ID
+      GOOGLE_CLIENT_X509_CERT_URL
+
+  **Note** replace the \n with a new line by pressing Enter button in your env file for GOOGLE_PRIVATE_KEY value.
 
 Also, make sure that you provide access of the sheet to **GOOGLE_CLIENT_EMAIL** which you want to update.
+     
+ # Use OAuth 2.0 client IDs
+  
+   ## Required Libraries
+   * [google/apiclient](https://developers.google.com/api-client-library/php/start/installation)
 
+   ## Setup Steps
+ 
+   In this approach, we need **Google API key** and **OAuth 2.0 client ID**
+
+   ### Google API key
+   * [Initial steps](#common-and-initial-steps)
+   * Select API key.
+   * Copy the key and set it in your environment variable
+      > 
+          GOOGLE_API_KEY=''
+   ### OAuth 2.0 client ID
+   * [Initial steps](#common-and-initial-steps)
+   * Click on OAuth 2.0 client ID
+   * Copy the client id and client secert and set it in your environment variable
+      >
+          GOOGLE_OAUTH_CLIENT_ID=''
+          GOOGLE_OAUTH_CLIENT_SECRET=''
