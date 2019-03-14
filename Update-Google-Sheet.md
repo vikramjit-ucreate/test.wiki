@@ -59,3 +59,7 @@ Also, make sure that you provide access of the sheet to **GOOGLE_CLIENT_EMAIL** 
       >
           GOOGLE_OAUTH_CLIENT_ID=''
           GOOGLE_OAUTH_CLIENT_SECRET=''
+
+While setup OAuth 2.0 Client ID you have to fill a **redirect url**. In this approach, a user will redirect to google Auth page where he/she allow the application to access the information and redirected back to the **redirect url** and we get the **auth code** to generate the **access_token** to access the Google Sheet 
+
+
